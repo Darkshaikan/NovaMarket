@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NovaMarket Aeronáutica</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f4f6f9;
+      color: #1a1a2e;
+    }
+
+    nav {
+      background: #0a1628;
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 65px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: white;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .logo span { color: #4a9eff; }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 8px;
+    }
+
+    nav ul li a {
+      color: #cdd6f4;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    nav ul li a:hover, nav ul li a.active {
+      background: #4a9eff;
+      color: white;
+    }
+
+    .carrito-btn {
+      background: #4a9eff;
+      color: white !important;
+      border-radius: 6px;
+      position: relative;
+    }
+
+    .carrito-badge {
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      padding: 1px 6px;
+      font-size: 0.7rem;
+      position: absolute;
+      top: -6px;
+      right: -6px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0a1628 0%, #1a3a6e 50%, #0d2144 100%);
+      color: white;
+      padding: 80px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 380px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 span { color: #4a9eff; }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #a8b8d8;
+      max-width: 500px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-btns { display: flex; gap: 14px; }
+
+    .btn-primary {
+      background: #4a9eff;
+      color: white;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover { background: #2d7dd2; }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid #4a9eff;
+      padding: 13px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover { background: #4a9eff; }
+
+    .hero-icon {
+      font-size: 10rem;
+      opacity: 0.15;
+    }
+
+    .seccion {
+      display: none;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .seccion.activa { display: block; }
+
+    .seccion-titulo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #0a1628;
+      margin-bottom: 8px;
+      border-left: 4px solid #4a9eff;
+      padding-left: 14px;
+    }
+
+    .seccion-subtitulo {
+      color: #666;
+      margin-bottom: 28px;
+      padding-left: 18px;
+    }
+
+    .buscador {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .buscador input {
+      flex: 1;
+      padding: 12px 18px;
+      border: 2px solid #dde3f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .buscador input:focus { border-color: #4a9eff; }
+
+    .productos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .producto-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .producto-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(74,158,255,0.15);
+    }
+
+    .producto-img {
+      width: 100%;
+      height: 180px;
+      background: #e8eef8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .producto-info { padding: 16px; }
+
+    .producto-nombre {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      color: #0a1628;
+    }
+
+    .producto-desc {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .producto-precio {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #4a9eff;
+      margin-bottom: 6px;
+    }
+
+    .producto-stock {
+      font-size: 0.8rem;
+      color: #888;
+      margin-bottom: 12px;
+    }
+
+    .producto-stock.bajo { color: #ff6b35; font-weight: 600; }
+
+    .btn-agregar {
+      width: 100%;
+      background: #0a1628;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-agregar:hover { background: #4a9eff; }
+    .btn-agregar:disabled { background: #ccc; cursor: not-allowed; }
+
+    .carrito-vacio {
+      text-align: center;
+      padding: 60px;
+      color: #999;
+      font-size: 1.1rem;
+    }
+
+    .carrito-item {
+      background: white;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .carrito-item-info { flex: 1; }
+    .carrito-item-nombre { font-weight: 700; margin-bottom: 4px; }
+    .carrito-item-precio { color: #4a9eff; font-weight: 600; }
+
+    .carrito-item-controles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-cantidad {
+      background: #e8eef8;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+
+    .btn-cantidad:hover { background: #4a9eff; color: white; }
+
+    .carrito-total {
+      background: #0a1628;
+      color: white;
+      padding: 20px 24px;
+      border-radius: 12px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .carrito-total-monto {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #4a9eff;
+    }
+
+    .pedido-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 4px solid #4a9eff;
+    }
+
+    .pedido-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .pedido-id { font-weight: 700; font-size: 1.1rem; }
+
+    .estado-badge {
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .estado-CONFIRMADO { background: #e8f5e9; color: #2e7d32; }
+    .estado-PENDIENTE  { background: #fff3e0; color: #e65100; }
+    .estado-ENVIADO    { background: #e3f2fd; color: #1565c0; }
+    .estado-ENTREGADO  { background: #f3e5f5; color: #6a1b9a; }
+    .estado-CANCELADO  { background: #ffebee; color: #c62828; }
+
+    .pedido-total { font-size: 1.2rem; font-weight: 700; color: #4a9eff; }
+
+    .categorias-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .categoria-card {
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid transparent;
+    }
+
+    .categoria-card:hover {
+      border-color: #4a9eff;
+      transform: translateY(-2px);
+    }
+
+    .categoria-icono { font-size: 2.5rem; margin-bottom: 10px; }
+    .categoria-nombre { font-weight: 700; color: #0a1628; }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #0a1628;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s;
+      z-index: 999;
+      border-left: 4px solid #4a9eff;
+    }
+
+    .toast.visible { opacity: 1; transform: translateY(0); }
+    .toast.error { border-left-color: #ff4444; }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: #4a9eff;
+      font-size: 1rem;
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 12px;
+      border: 2px solid #dde3f0;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    .admin-input:focus { border-color: #4a9eff; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">✈️ Nova<span>Market</span></div>
+    <ul>
+      <li><a href="#" onclick="mostrarSeccion('inicio')" class="active" id="nav-inicio">Inicio</a></li>
+      <li><a href="#" onclick="mostrarSeccion('productos')" id="nav-productos">Productos</a></li>
+      <li><a href="#" onclick="mostrarSeccion('categorias')" id="nav-categorias">Categorías</a></li>
+      <li><a href="#" onclick="mostrarSeccion('pedidos')" id="nav-pedidos">Mis Pedidos</a></li>
+      <li><a href="#" onclick="mostrarSeccion('admin')" id="nav-admin">+ Admin</a></li>
+      <li>
+        <a href="#" onclick="mostrarSeccion('carrito')" id="nav-carrito" class="carrito-btn">
+          🛒 Carrito
+          <span class="carrito-badge" id="carrito-badge">0</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div id="hero" class="hero">
+    <div class="hero-text">
+      <h1>Repuestos<br><span>Aeronáuticos</span><br>de confianza</h1>
+      <p>Proveemos componentes certificados para aeronaves comerciales y privadas. Calidad garantizada, entrega inmediata.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="mostrarSeccion('productos')">Ver catálogo</button>
+        <button class="btn-secondary" onclick="mostrarSeccion('categorias')">Categorías</button>
+      </div>
+    </div>
+    <div class="hero-icon">✈️</div>
+  </div>
+
+  <div id="seccion-productos" class="seccion">
+    <h2 class="seccion-titulo">Catálogo de Repuestos</h2>
+    <p class="seccion-subtitulo">Componentes certificados para aeronaves</p>
+    <div class="buscador">
+      <input type="text" id="input-buscar" placeholder="Buscar repuesto por nombre..." oninput="buscarProducto()" />
+    </div>
+    <div id="productos-grid" class="productos-grid">
+      <div class="loading">Cargando repuestos...</div>
+    </div>
+  </div>
+
+  <div id="seccion-categorias" class="seccion">
+    <h2 class="seccion-titulo">Categorías</h2>
+    <p class="seccion-subtitulo">Filtrá por tipo de repuesto</p>
+    <div id="categorias-grid" class="categorias-grid">
+      <div class="loading">Cargando categorías...</div>
+    </div>
+  </div>
+
+  <div id="seccion-carrito" class="seccion">
+    <h2 class="seccion-titulo">Carrito de Compras</h2>
+    <p class="seccion-subtitulo">Revisá tu pedido antes de confirmar</p>
+    <div id="carrito-contenido"></div>
+  </div>
+
+  <div id="seccion-pedidos" class="seccion">
+    <h2 class="seccion-titulo">Mis Pedidos</h2>
+    <p class="seccion-subtitulo">Historial de pedidos del usuario 1</p>
+    <div id="pedidos-lista">
+      <div class="loading">Cargando pedidos...</div>
+    </div>
+  </div>
+
+  <div id="seccion-admin" class="seccion">
+    <h2 class="seccion-titulo">Cargar Producto</h2>
+    <p class="seccion-subtitulo">Agregá un repuesto al catálogo</p>
+    <div style="background:white; padding:30px; border-radius:12px; max-width:500px; box-shadow:0 2px 12px rgba(0,0,0,0.08)">
+      <input id="a-nombre" class="admin-input" placeholder="Nombre del repuesto">
+      <input id="a-desc" class="admin-input" placeholder="Descripción">
+      <input id="a-precio" class="admin-input" placeholder="Precio (ej: 1500.00)" type="number">
+      <input id="a-stock" class="admin-input" placeholder="Stock disponible" type="number" style="margin-bottom:20px">
+      <button class="btn-primary" style="width:100%" onclick="crearProducto()">Guardar repuesto</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API = 'http://localhost:8080/api';
+    const USUARIO_ID = 1;
+    let carrito = [];
+
+    function mostrarSeccion(seccion) {
+      document.getElementById('hero').style.display = seccion === 'inicio' ? 'flex' : 'none';
+      ['productos','categorias','carrito','pedidos','admin'].forEach(s => {
+        document.getElementById('seccion-' + s).classList.remove('activa');
+        document.getElementById('nav-' + s).classList.remove('active');
+      });
+      document.getElementById('nav-inicio').classList.remove('active');
+
+      if (seccion !== 'inicio') {
+        document.getElementById('seccion-' + seccion).classList.add('activa');
+      }
+      document.getElementById('nav-' + seccion).classList.add('active');
+
+      if (seccion === 'productos') cargarProductos();
+      if (seccion === 'categorias') cargarCategorias();
+      if (seccion === 'carrito') renderCarrito();
+      if (seccion === 'pedidos') cargarPedidos();
+    }
+
+    function mostrarToast(mensaje, error = false) {
+      const t = document.getElementById('toast');
+      t.textContent = mensaje;
+      t.className = 'toast visible' + (error ? ' error' : '');
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+
+    async function cargarProductos() {
+      const grid = document.getElementById('productos-grid');
+      grid.innerHTML = '<div class="loading">Cargando repuestos...</div>';
+      try {
+        const res = await fetch(`${API}/productos`);
+        const productos = await res.json();
+        renderProductos(productos);
+      } catch {
+        grid.innerHTML = '<div class="loading">Error al conectar con la API</div>';
+      }
+    }
+
+    function renderProductos(productos) {
+      const grid = document.getElementById('productos-grid');
+      if (productos.length === 0) {
+        grid.innerHTML = '<div class="loading">No se encontraron repuestos</div>';
+        return;
+      }
+      grid.innerHTML = productos.map(p => `
+        <div class="producto-card">
+          <div class="producto-img">⚙️</div>
+          <div class="producto-info">
+            <div class="producto-nombre">${p.nombre}</div>
+            <div class="producto-desc">${p.descripcion || 'Sin descripción'}</div>
+            <div class="producto-precio">$${p.precio.toFixed(2)}</div>
+            <div class="producto-stock ${p.stock <= 3 ? 'bajo' : ''}">
+              ${p.stock <= 3 ? '⚠️ Stock bajo: ' : 'Stock: '}${p.stock} unidades
+            </div>
+            <button class="btn-agregar" onclick="agregarAlCarrito(${p.id}, '${p.nombre}', ${p.precio}, ${p.stock})"
+              ${p.stock === 0 ? 'disabled' : ''}>
+              ${p.stock === 0 ? 'Sin stock' : '+ Agregar al carrito'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function buscarProducto() {
+      const nombre = document.getElementById('input-buscar').value.trim();
+      if (nombre.length === 0) { cargarProductos(); return; }
+      if (nombre.length < 2) return;
+      try {
+        const res = await fetch(`${API}/productos/buscar?nombre=${encodeURIComponent(nombre)}`);
+        const productos = await res.json();
+        renderProductos(productos);
+      } catch {
+        mostrarToast('Error al buscar', true);
+      }
+    }
+
+    async function cargarCategorias() {
+      const grid = document.getElementById('categorias-grid');
+      grid.innerHTML = '<div class="loading">Cargando...</div>';
+      try {
+        const res = await fetch(`${API}/categorias`);
+        const cats = await res.json();
+        if (cats.length === 0) {
+          grid.innerHTML = '<div class="loading">No hay categorías cargadas aún</div>';
+          return;
+        }
+        const iconos = ['🔧','⚙️','🛠️','🔩','💡','🛞','📡','🔋'];
+        grid.innerHTML = cats.map((c, i) => `
+          <div class="categoria-card" onclick="filtrarPorCategoria(${c.id}, '${c.nombre}')">
+            <div class="categoria-icono">${iconos[i % iconos.length]}</div>
+            <div class="categoria-nombre">${c.nombre}</div>
+          </div>
+        `).join('');
+      } catch {
+        grid.innerHTML = '<div class="loading">Error al conectar con la API</div>';
+      }
+    }
+
+    async function filtrarPorCategoria(id, nombre) {
+      mostrarSeccion('productos');
+      const grid = document.getElementById('productos-grid');
+      grid.innerHTML = '<div class="loading">Filtrando por ' + nombre + '...</div>';
+      try {
+        const res = await fetch(`${API}/productos`);
+        const todos = await res.json();
+        const filtrados = todos.filter(p => p.categoria && p.categoria.id === id);
+        renderProductos(filtrados);
+      } catch {
+        mostrarToast('Error al filtrar', true);
+      }
+    }
+
+    function agregarAlCarrito(id, nombre, precio, stock) {
+      const existente = carrito.find(i => i.id === id);
+      if (existente) {
+        if (existente.cantidad >= stock) {
+          mostrarToast('No hay más stock disponible', true); return;
+        }
+        existente.cantidad++;
+      } else {
+        carrito.push({ id, nombre, precio, cantidad: 1, stock });
+      }
+      actualizarBadge();
+      mostrarToast(`✅ ${nombre} agregado al carrito`);
+    }
+
+    function actualizarBadge() {
+      const total = carrito.reduce((a, i) => a + i.cantidad, 0);
+      document.getElementById('carrito-badge').textContent = total;
+    }
+
+    function renderCarrito() {
+      const cont = document.getElementById('carrito-contenido');
+      if (carrito.length === 0) {
+        cont.innerHTML = '<div class="carrito-vacio">✈️<br><br>Tu carrito está vacío.<br>Agregá repuestos desde el catálogo.</div>';
+        return;
+      }
+      const total = carrito.reduce((a, i) => a + i.precio * i.cantidad, 0);
+      cont.innerHTML = carrito.map(item => `
+        <div class="carrito-item">
+          <div class="carrito-item-info">
+            <div class="carrito-item-nombre">⚙️ ${item.nombre}</div>
+            <div class="carrito-item-precio">$${(item.precio * item.cantidad).toFixed(2)}</div>
+          </div>
+          <div class="carrito-item-controles">
+            <button class="btn-cantidad" onclick="cambiarCantidad(${item.id}, -1)">−</button>
+            <span>${item.cantidad}</span>
+            <button class="btn-cantidad" onclick="cambiarCantidad(${item.id}, 1)">+</button>
+            <button class="btn-cantidad" onclick="quitarDelCarrito(${item.id})" style="color:#ff4444">✕</button>
+          </div>
+        </div>
+      `).join('') + `
+        <div class="carrito-total">
+          <span style="font-size:1.1rem">Total del pedido</span>
+          <span class="carrito-total-monto">$${total.toFixed(2)}</span>
+          <button class="btn-primary" onclick="confirmarPedido()">Confirmar pedido</button>
+        </div>
+      `;
+    }
+
+    function cambiarCantidad(id, delta) {
+      const item = carrito.find(i => i.id === id);
+      if (!item) return;
+      item.cantidad += delta;
+      if (item.cantidad > item.stock) { item.cantidad = item.stock; mostrarToast('Stock máximo alcanzado', true); }
+      if (item.cantidad <= 0) quitarDelCarrito(id);
+      else { actualizarBadge(); renderCarrito(); }
+    }
+
+    function quitarDelCarrito(id) {
+      carrito = carrito.filter(i => i.id !== id);
+      actualizarBadge();
+      renderCarrito();
+    }
+
+    async function confirmarPedido() {
+      if (carrito.length === 0) return;
+      const body = {
+        usuarioId: USUARIO_ID,
+        itemsPedido: carrito.map(i => ({ productoId: i.id, cantidad: i.cantidad }))
+      };
+      try {
+        const res = await fetch(`${API}/pedidos`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        if (res.ok) {
+          const pedido = await res.json();
+          carrito = [];
+          actualizarBadge();
+          mostrarToast(`✅ Pedido #${pedido.id} confirmado por $${pedido.costoTotal.toFixed(2)}`);
+          mostrarSeccion('pedidos');
+        } else {
+          const err = await res.json();
+          mostrarToast(err.mensaje || 'Error al confirmar el pedido', true);
+        }
+      } catch {
+        mostrarToast('Error al conectar con la API', true);
+      }
+    }
+
+    async function cargarPedidos() {
+      const lista = document.getElementById('pedidos-lista');
+      lista.innerHTML = '<div class="loading">Cargando pedidos...</div>';
+      try {
+        const res = await fetch(`${API}/usuarios/${USUARIO_ID}/pedidos`);
+        const pedidos = await res.json();
+        if (pedidos.length === 0) {
+          lista.innerHTML = '<div class="loading">No tenés pedidos realizados aún</div>';
+          return;
+        }
+        lista.innerHTML = pedidos.reverse().map(p => `
+          <div class="pedido-card">
+            <div class="pedido-header">
+              <span class="pedido-id">Pedido #${p.id}</span>
+              <span class="estado-badge estado-${p.estado}">${p.estado}</span>
+            </div>
+            <div style="color:#666; font-size:0.9rem; margin-bottom:8px">
+              📅 ${new Date(p.fechaCreacion).toLocaleString('es-AR')}
+            </div>
+            <div class="pedido-total">Total: $${p.costoTotal.toFixed(2)}</div>
+          </div>
+        `).join('');
+      } catch {
+        lista.innerHTML = '<div class="loading">Error al conectar con la API</div>';
+      }
+    }
+
+    async function crearProducto() {
+      const nombre = document.getElementById('a-nombre').value.trim();
+      const desc   = document.getElementById('a-desc').value.trim();
+      const precio = parseFloat(document.getElementById('a-precio').value);
+      const stock  = parseInt(document.getElementById('a-stock').value);
+
+      if (!nombre || !precio || !stock) {
+        mostrarToast('Completá nombre, precio y stock', true); return;
+      }
+
+      try {
+        const res = await fetch(`${API}/productos`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, descripcion: desc, precio, stock })
+        });
+        if (res.ok) {
+          mostrarToast('✅ Repuesto agregado al catálogo');
+          document.getElementById('a-nombre').value = '';
+          document.getElementById('a-desc').value = '';
+          document.getElementById('a-precio').value = '';
+          document.getElementById('a-stock').value = '';
+        } else {
+          mostrarToast('Error al guardar', true);
+        }
+      } catch {
+        mostrarToast('Error al conectar con la API', true);
+      }
+    }
+  </script>
+</body>
+</html>
